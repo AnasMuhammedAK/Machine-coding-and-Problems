@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="./prototype.js"></script>
+    <script type="module">
+      import { throttle } from "../index.js";
+
+      // Example usage of throttle
+      const handleScroll = () => {
+        console.log(`Scroll position: ${window.scrollY}`);
+      };
+
+      const throttledScroll = throttle(handleScroll, 3000);
+      window.addEventListener("scroll", throttledScroll);
+
+      // Example usage with button clicks
+      const button = document.getElementById("submit-btn");
+      const handleClick = () => {
+        console.log("Button clicked!");
+      };
+
+      const throttledClick = throttle(handleClick, 1000, {
+        leading: true,
+        trailing: false,
+      });
+      if (button) {
+        button.addEventListener("click", throttledClick);
+      }
+    </script>
+  </head>
+  <body>
+    <h1>Scroll the page to test throttling</h1>
+    <button id="submit-btn">Click me</button>
+    <div style="height: 200vh">Scroll down to see throttled console logs</div>
+  </body>
+</html>
